@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Kuliner &amp; Resto — Live Sheet</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --sky: #A9C4D6;
+      --sky-mid: #86AAC2;
+      --sky-deep: #3F637A;
+      --cream: #FFF5E9;
+      --stone: #DCCDB8;
+      --stone-deep: #B8A68E;
+
+      --blush: #F2C6D1;
+      --sage: #C8D5B9;
+      --lilac: #DCC7E8;
+      --peony: #FFE6EE;
+      --mist: #DCE5D6;
+      --peach: #F7BFAE;
+      --sand: #FCEAD6;
+      --seafoam: #BFD6C8;
+      --heart: #F4BBA2;
+
+      --ink: #2E3D46;
+      --ink-muted: #5F717D;
+      --surface: #FAF6EE;
+      --border: #DCCDB8;
+
+      --bg: radial-gradient(circle at top left, #E6EFF5 0%, #F4EFE6 52%, #E5DCCD 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 64px;
+      line-height: 1.48;
+    }
+
+    header {
+      background: linear-gradient(125deg, #4B6E85 0%, #688CA3 58%, #7E9A8B 100%);
+      color: #FFF9F2;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--stone);
+      box-shadow: 0 8px 24px rgba(59, 86, 105, 0.18);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 46px; height: 46px; border-radius: 16px;
+      background: var(--cream);
+      color: var(--sky-deep);
+      display: grid; place-items: center; font-size: 1.35rem;
+      box-shadow: 0 4px 12px rgba(30, 48, 60, 0.16);
+    }
+    header h1 { font-size: 1.18rem; font-weight: 700; color: #FFFFFF; }
+    header p { font-size: 0.82rem; color: #EBF2F7; margin-top: 2px; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--stone-deep);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--cream);
+      color: var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    button:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(59, 86, 105, 0.14); }
+
+    button.primary {
+      background: var(--peony);
+      border-color: #D9AAB9;
+      color: #3E2A32;
+    }
+    button.sage {
+      background: var(--mist);
+      border-color: #A8B89F;
+      color: #263626;
+    }
+
+    main { max-width: 1280px; margin: 20px auto; padding: 0 18px; }
+
+    .toolbar {
+      background: rgba(255, 252, 247, 0.94);
+      border: 1px solid var(--stone);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(59, 86, 105, 0.08);
+    }
+
+    .search-row { width: 100%; }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .quick-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .chip-btn {
+      background: #FFFDF9;
+      border: 1px solid var(--stone);
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    .chip-btn.active.sky { background: var(--sky); border-color: var(--sky-deep); color: #1B2C38; }
+    .chip-btn.active.stone { background: var(--sand); border-color: var(--stone-deep); color: var(--ink); }
+    .chip-btn.active.sage { background: var(--sage); border-color: #8EA17D; color: #243322; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--stone);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 0.86rem;
+    }
+    .filter-row select {
+      padding: 7px 10px;
+      font-size: 0.81rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(169, 196, 214, 0.75);
+      border-color: var(--sky-deep);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #F4F1EA;
+      border: 1.5px solid #D3C7B6;
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 10px 24px rgba(59, 86, 105, 0.08);
+    }
+    .card.city-bali {
+      background: linear-gradient(180deg, #E3EFF7 0%, #F4F8FB 100%);
+      border-color: #9BBAD0;
+    }
+    .card.city-malang {
+      background: linear-gradient(180deg, #E7EFE2 0%, #F5F9F3 100%);
+      border-color: #A4BA96;
+    }
+    .card.city-surabaya {
+      background: linear-gradient(180deg, #EFE7F5 0%, #F8F5FB 100%);
+      border-color: #BE9FD4;
+    }
+    .card.city-banyuwangi {
+      background: linear-gradient(180deg, #FCEAE3 0%, #FDF6F3 100%);
+      border-color: #E2A996;
+    }
+    .card.city-probolinggo {
+      background: linear-gradient(180deg, #F3EAE0 0%, #FAF6F1 100%);
+      border-color: #C5B29A;
+    }
+    .card.city-default {
+      background: linear-gradient(180deg, #E5F0EC 0%, #F5FAF8 100%);
+      border-color: #9EC0B2;
+    }
+
+    .card.is-tried { box-shadow: 0 10px 24px rgba(63, 99, 122, 0.14); }
+    .card.is-saved:not(.is-tried) { outline: 2px solid rgba(242, 198, 209, 0.75); }
+
+    .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .title { font-weight: 700; font-size: 1.03rem; color: var(--ink); }
+    .title-link,
+    .title-link:hover,
+    .title-link:focus,
+    .title-link:visited {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: none;
+    }
+    .meta { font-size: 0.8rem; color: var(--ink-muted); }
+
+    .loc-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .loc-btn {
+      appearance: none;
+      border: 1px solid rgba(46, 61, 70, 0.18);
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+      color: #213038;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .loc-btn:hover { transform: translateY(-1px); filter: brightness(0.97); }
+
+    .loc-kota.kota-malang      { background: #C8D5B9; }
+    .loc-kota.kota-bali        { background: #B7D3E6; }
+    .loc-kota.kota-surabaya    { background: #DCC7E8; }
+    .loc-kota.kota-banyuwangi  { background: #F7BFAE; }
+    .loc-kota.kota-probolinggo { background: #E4D4BE; }
+    .loc-kota.kota-default     { background: #BFD6C8; }
+
+    .loc-kec.kec-v0 { background: #DCE5D6; }
+    .loc-kec.kec-v1 { background: #FFE6EE; }
+    .loc-kec.kec-v2 { background: #FCEAD6; }
+    .loc-kec.kec-v3 { background: #DCE8F0; }
+    .loc-kec.kec-v4 { background: #F2C6D1; }
+    .loc-kec.kec-v5 { background: #E7E3EC; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(46, 61, 70, 0.14);
+      color: var(--ink);
+    }
+    .badge.stone    { background: #EAE2D6; }
+    .badge.cream    { background: #FFF9F2; }
+    .badge.sky      { background: #D7E7F2; }
+    .badge.sage     { background: #DCE6D4; }
+
+    .quote-note {
+      position: relative;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(46, 61, 70, 0.14);
+      border-radius: 16px;
+      padding: 10px 12px 10px 30px;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+    .quote-note::before {
+      content: "“";
+      position: absolute;
+      left: 9px;
+      top: 2px;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--sky-deep);
+      font-weight: 700;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 5px;
+      font-size: 0.84rem;
+    }
+    .info-item {
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+    }
+    .info-item strong { color: var(--sky-deep); font-weight: 700; }
+    .hearts {
+      color: var(--heart);
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-shadow: 0 0 1px rgba(84, 52, 43, 0.45);
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(46, 61, 70, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-checks { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.79rem; font-weight: 600; }
+    .card-checks label {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(46, 61, 70, 0.16);
+      color: var(--ink);
+    }
+    .card-checks input { width: auto; accent-color: var(--sky-deep); }
+
+    .empty {
+      background: #FAF6EE;
+      border: 1px dashed var(--stone);
+      border-radius: 18px;
+      padding: 38px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 61, 70, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow: auto;
+      background: #FAF6EE;
+      border: 2px solid var(--sky);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 22px 54px rgba(46, 61, 70, 0.24);
+    }
+    .modal h2 { font-size: 1.1rem; margin-bottom: 14px; color: var(--ink); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 11px;
+    }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--sand);
+      border: 1px solid var(--stone);
+      font-size: 0.85rem;
+    }
+    .checks label {
+      display: flex; gap: 7px; align-items: center; cursor: pointer;
+      background: var(--cream); padding: 7px 10px; border-radius: 12px;
+      border: 1px solid var(--stone); font-weight: 600; color: var(--ink);
+    }
+    .checks input { width: auto; accent-color: var(--sky-deep); }
+
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">🍽️</div>
+      <div>
+        <h1>Panduan Kuliner &amp; Resto</h1>
+        <p>Sinkronisasi live ke <strong>Restaurant List</strong> • Pastel Per Kota</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="btnAdd">+ Tambah Resto</button>
+      <button class="sage" id="btnSync">Sync Ulang</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <div class="search-row">
+        <input id="qSearch" type="search" placeholder="Cari nama, kecamatan, menu, notes...">
+      </div>
+      <div class="filter-row">
+        <select id="fKota"><option value="">Semua Kota</option></select>
+        <select id="fKecamatan"><option value="">Semua Kecamatan</option></select>
+        <select id="fCuisine"><option value="">Semua Cuisine</option></select>
+        <select id="fJenis"><option value="">Semua Jenis</option></select>
+        <select id="fRating">
+          <option value="">Semua Rating</option>
+          <option value="5">❤︎ ❤︎ ❤︎ ❤︎ ❤︎</option>
+          <option value="4">❤︎ ❤︎ ❤︎ ❤︎</option>
+          <option value="3">❤︎ ❤︎ ❤︎</option>
+          <option value="2">❤︎ ❤︎</option>
+          <option value="1">❤︎</option>
+        </select>
+        <select id="fKids">
+          <option value="">Kids Friendly</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="quick-filters">
+      <button type="button" class="chip-btn" id="chipTersimpan">Tersimpan</button>
+      <button type="button" class="chip-btn" id="chipDicoba">Sudah Dicoba</button>
+      <button type="button" class="chip-btn" id="chipBelumDicoba">Belum Dicoba</button>
+      <button type="button" class="chip-btn" id="chipReset">Reset Filter</button>
+    </div>
+
+    <div class="status-bar">
+      <span id="statusText">Belum ada data — klik Sync Ulang atau + Tambah Resto.</span>
+      <span id="countText">0 resto</span>
+    </div>
+
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <div class="backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal">
+      <h2 id="modalTitle">Tambah Resto</h2>
+      <form id="restoForm">
+        <input type="hidden" id="editRow">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">Restaurant Name *</label>
+            <input id="fName" required placeholder="Contoh: Warung Bu Kris">
+          </div>
+          <div class="field">
+            <label for="fRatingInput">Rating</label>
+            <select id="fRatingInput">
+              <option value="">-</option>
+              <option value="❤︎">❤︎</option>
+              <option value="❤︎ ❤︎">❤︎ ❤︎</option>
+              <option value="❤︎ ❤︎ ❤︎">❤︎ ❤︎ ❤︎</option>
+              <option value="❤︎ ❤︎ ❤︎ ❤︎">❤︎ ❤︎ ❤︎ ❤︎</option>
+              <option value="❤︎ ❤︎ ❤︎ ❤︎ ❤︎">❤︎ ❤︎ ❤︎ ❤︎ ❤︎</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fCuisineInput">Cuisine Type</label>
+            <select id="fCuisineInput"></select>
+          </div>
+          <div class="field">
+            <label for="fJenisInput">Jenis</label>
+            <select id="fJenisInput"></select>
+          </div>
+          <div class="field">
+            <label for="fKotaInput">Kota</label>
+            <select id="fKotaInput"></select>
+          </div>
+          <div class="field">
+            <label for="fKecamatanInput">Kecamatan</label>
+            <select id="fKecamatanInput"></select>
+          </div>
+          <div class="field">
+            <label for="fKidsInput">Kids Friendly</label>
+            <select id="fKidsInput">
+              <option value="">-</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fMenu">Rekomendasi Menu</label>
+            <input id="fMenu" placeholder="Rawon, Mie, Sate...">
+          </div>
+        </div>
+
+        <div class="checks">
+          <label><input type="checkbox" id="fRestaurant"> Restaurant</label>
+          <label><input type="checkbox" id="fCafe"> Cafe</label>
+          <label><input type="checkbox" id="fOutdoor"> Outdoor</label>
+          <label><input type="checkbox" id="fTersimpan"> Tersimpan</label>
+          <label><input type="checkbox" id="fSudahDicoba"> Sudah Dicoba</label>
+        </div>
+
+        <div class="field">
+          <label for="fNotes">Extra Notes</label>
+          <textarea id="fNotes" rows="2" placeholder="Catatan parkir, jam buka, lokasi..."></textarea>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" id="btnCancel">Batal</button>
+          <button type="submit" class="primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_EXEC_URL = 'https://script.google.com/macros/s/AKfycbzsV_sv4QurY72lfIuKyX3s8asppKfMZUjGC76GSxBTCdYvH-5v9vEoEdvS7P15udZOFA/exec';
+    const SHEET_TAB = 'Restaurant List';
+
+    const LIST_OPTIONS = {
+      cuisine: [
+        'Bakso', 'Chinese', 'Dairy product', 'Fusion', 'Japanese',
+        'Khas Bali', 'Kopi (bean)', 'Masakan Jawa', 'Seafood', 'Western'
+      ],
+      kota: ['Bali', 'Malang', 'Surabaya', 'Banyuwangi', 'Probolinggo'],
+      kecamatanByKota: {
+        'Bali': [
+          'Bangli', 'Gianyar', 'Jembrana', 'Kota Denpasar',
+          'Kuta', 'Kuta Selatan', 'Kuta Utara', 'Mengwi', 'Tabanan'
+        ],
+        'Malang': [
+          'Batu', 'Blimbing', 'Karanglo', 'Kedungkandang', 'Kepanjen',
+          'Klojen', 'Lowokwaru', 'Malang selatan', 'Pakis', 'Singosari', 'Sukun', 'Tumpang'
+        ],
+        'Surabaya': [
+          'Surabaya Barat', 'Surabaya Pusat', 'Surabaya Timur', 'Surabaya Utara', 'Waru'
+        ],
+        'Banyuwangi': ['Banyuwangi', 'Kalipuro', 'Ketapang'],
+        'Probolinggo': ['Kraksaan', 'Probolinggo']
+      },
+      jenis: ['24 Jam', 'All day', 'Makan Malam', 'Makan Siang', 'Sarapan']
+    };
+
+    let ITEMS = [];
+    let onlyTersimpan = false;
+    let onlySudahDicoba = false;
+    let onlyBelumDicoba = false;
+
+    const toBool = v => v === true || String(v).toLowerCase() === 'true' || String(v).toLowerCase() === 'yes';
+
+    function toTitleCaseLive(text) {
+      return String(text || '').replace(/(\([^)]*\))|([^\s()]+)/g, (match, paren) => {
+        if (paren) return paren;
+        return match.charAt(0).toUpperCase() + match.slice(1).toLowerCase();
+      });
+    }
+
+    function ratingToCount(val) {
+      const s = String(val || '').trim();
+      if (!s) return 0;
+      const heartMatches = s.match(/❤|♥/g);
+      if (heartMatches && heartMatches.length) return Math.min(5, heartMatches.length);
+      const num = Math.round(Number(s));
+      if (!Number.isNaN(num) && num >= 1 && num <= 5) return num;
+      return 0;
+    }
+
+    function countToHearts(count) {
+      const n = Math.max(0, Math.min(5, Number(count) || 0));
+      return n ? Array(n).fill('❤︎').join(' ') : '';
+    }
+
+    function buildMapsUrl(item) {
+      const noteMatch = String(item.notes || '').match(/https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl\/maps|(?:www\.|m\.)?google\.[a-z.]+\/maps)[^\s)]*/i);
+      if (noteMatch) return noteMatch[0];
+      const parts = [item.name, item.kecamatan, item.kota].filter(Boolean);
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(parts.join(' '));
+    }
+
+    function normalizeItem(raw, idx) {
+      const get = (...keys) => {
+        for (const k of keys) {
+          if (raw && raw[k] !== undefined && raw[k] !== null && String(raw[k]).trim() !== '') return raw[k];
+        }
+        return '';
+      };
+      const rawRating = String(get('rating', 'Rating') || '').trim();
+      const ratingCount = ratingToCount(rawRating);
+
+      return {
+        row: Number(get('row')) || (idx + 6),
+        name: toTitleCaseLive(String(get('restaurant_name', 'Restaurant Name', 'name', 'place_name') || '').trim()),
+        rating: ratingCount ? countToHearts(ratingCount) : rawRating,
+        ratingCount,
+        restaurant: toBool(get('restaurant', 'Restaurant')),
+        cafe: toBool(get('cafe', 'Cafe')),
+        outdoor: toBool(get('outdoor', 'Outdoor')),
+        cuisine: String(get('cuisine_type', 'Cuisine Type', 'cuisine', 'category') || '').trim(),
+        kota: String(get('kota', 'Kota', 'city') || '').trim(),
+        kecamatan: String(get('kecamatan', 'Kecamatan', 'district') || '').trim(),
+        menu: String(get('rekomendasi_menu', 'Rekomendasi Menu', 'menu') || '').trim(),
+        jenis: String(get('jenis', 'Jenis') || '').trim(),
+        kidsFriendly: String(get('kids_friendly', 'Kids Friendly', 'Kids friendly') || '').trim(),
+        notes: String(get('extra_notes', 'Extra Notes', 'notes') || '').trim(),
+        tersimpan: toBool(get('tersimpan', 'Tersimpan')),
+        sudahDicoba: toBool(get('sudah_dicoba', 'Sudah Dicoba', 'sudahDicoba'))
+      };
+    }
+
+    function mergeSheetLists(lists) {
+      if (!lists || typeof lists !== 'object') return;
+      const mergeArr = (target, incoming) => {
+        if (!Array.isArray(incoming)) return;
+        incoming.forEach(v => {
+          const s = String(v || '').trim();
+          if (s && !target.some(x => x.toLowerCase() === s.toLowerCase())) target.push(s);
+        });
+      };
+      mergeArr(LIST_OPTIONS.cuisine, lists.cuisine);
+      mergeArr(LIST_OPTIONS.kota, lists.kota);
+      mergeArr(LIST_OPTIONS.jenis, lists.jenis);
+
+      if (lists.kecamatanByKota && typeof lists.kecamatanByKota === 'object') {
+        Object.entries(lists.kecamatanByKota).forEach(([kota, kecs]) => {
+          const existingKey = Object.keys(LIST_OPTIONS.kecamatanByKota)
+            .find(k => k.toLowerCase() === String(kota || '').trim().toLowerCase());
+          const key = existingKey || String(kota || '').trim();
+          if (!key) return;
+          if (!LIST_OPTIONS.kecamatanByKota[key]) LIST_OPTIONS.kecamatanByKota[key] = [];
+          mergeArr(LIST_OPTIONS.kecamatanByKota[key], kecs);
+        });
+      }
+
+      ITEMS.forEach(item => {
+        if (!item.kota || !item.kecamatan) return;
+        const key = Object.keys(LIST_OPTIONS.kecamatanByKota)
+          .find(k => k.toLowerCase() === item.kota.toLowerCase()) || item.kota;
+        if (!LIST_OPTIONS.kecamatanByKota[key]) LIST_OPTIONS.kecamatanByKota[key] = [];
+        mergeArr(LIST_OPTIONS.kecamatanByKota[key], [item.kecamatan]);
+      });
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function cityKey(kota) {
+      const k = String(kota || '').trim().toLowerCase();
+      if (k.includes('malang')) return 'malang';
+      if (k.includes('bali')) return 'bali';
+      if (k.includes('surabaya')) return 'surabaya';
+      if (k.includes('banyuwangi')) return 'banyuwangi';
+      if (k.includes('probolinggo')) return 'probolinggo';
+      return 'default';
+    }
+
+    function kotaClass(kota) { return `kota-${cityKey(kota)}`; }
+    function cardCityClass(kota) { return `city-${cityKey(kota)}`; }
+
+    function kecClass(kec) {
+      const s = String(kec || '').trim().toLowerCase();
+      if (!s) return '';
+      let hash = 0;
+      for (let i = 0; i < s.length; i++) hash = (hash * 31 + s.charCodeAt(i)) >>> 0;
+      return `kec-v${hash % 6}`;
+    }
+
+    window.filterByLocation = (kota, kec = '') => {
+      const fKota = document.getElementById('fKota');
+      fKota.value = kota || '';
+      populateKecamatanFilter(fKota.value, kec || '');
+      document.getElementById('fKecamatan').value = kec || '';
+      render();
+      document.querySelector('.toolbar')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    function renderLocationButtons(kota, kec) {
+      const k = String(kota || '').trim();
+      const c = String(kec || '').trim();
+      if (!k && !c) return '<div class="meta">-</div>';
+
+      const kotaBtn = k
+        ? `<button type="button" class="loc-btn loc-kota ${kotaClass(k)}" onclick="filterByLocation('${esc(k)}', '')">${esc(k)}</button>`
+        : '';
+      const kecBtn = c
+        ? `<button type="button" class="loc-btn loc-kec ${kecClass(c)}" onclick="filterByLocation('${esc(k)}', '${esc(c)}')">${esc(c)}</button>`
+        : '';
+
+      return `<div class="loc-group">${kotaBtn}${kecBtn}</div>`;
+    }
+
+    function setSelectOptions(el, values, placeholder, selectedValue = '') {
+      const uniq = [];
+      const seen = new Set();
+      values.filter(Boolean).forEach(v => {
+        const s = String(v).trim();
+        const key = s.toLowerCase();
+        if (!seen.has(key)) { seen.add(key); uniq.push(s); }
+      });
+      if (selectedValue && !seen.has(String(selectedValue).toLowerCase())) uniq.unshift(selectedValue);
+      el.innerHTML = (placeholder !== null ? `<option value="">${esc(placeholder)}</option>` : '')
+        + uniq.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+      el.value = selectedValue || '';
+    }
+
+    function findKotaKey(kotaVal) {
+      const target = String(kotaVal || '').trim().toLowerCase();
+      if (!target) return '';
+      return Object.keys(LIST_OPTIONS.kecamatanByKota).find(k => k.toLowerCase() === target) || kotaVal;
+    }
+
+    function populateKecamatanFilter(kotaVal = '', selectedKec = '') {
+      const kecEl = document.getElementById('fKecamatan');
+      const key = findKotaKey(kotaVal);
+      const list = (key && LIST_OPTIONS.kecamatanByKota[key])
+        ? [...LIST_OPTIONS.kecamatanByKota[key]]
+        : Object.values(LIST_OPTIONS.kecamatanByKota).flat();
+      const fromData = ITEMS
+        .filter(x => !kotaVal || x.kota.toLowerCase() === kotaVal.toLowerCase())
+        .map(x => x.kecamatan);
+      setSelectOptions(kecEl, [...list, ...fromData], 'Semua Kecamatan', selectedKec);
+    }
+
+    function populateFormKecamatan(kotaVal = '', selectedKec = '') {
+      const kecEl = document.getElementById('fKecamatanInput');
+      const key = findKotaKey(kotaVal);
+      const base = (key && LIST_OPTIONS.kecamatanByKota[key]) ? LIST_OPTIONS.kecamatanByKota[key] : [];
+      const fromData = ITEMS
+        .filter(x => key && x.kota.toLowerCase() === key.toLowerCase())
+        .map(x => x.kecamatan);
+      setSelectOptions(kecEl, [...base, ...fromData], key ? 'Pilih Kecamatan' : 'Pilih Kota dulu', selectedKec);
+    }
+
+    function rebuildFilters() {
+      const kotaEl = document.getElementById('fKota');
+      const cuisineEl = document.getElementById('fCuisine');
+      const jenisEl = document.getElementById('fJenis');
+
+      const curKota = kotaEl.value;
+      const curKec = document.getElementById('fKecamatan').value;
+      const curCuisine = cuisineEl.value;
+      const curJenis = jenisEl.value;
+
+      setSelectOptions(kotaEl, [...LIST_OPTIONS.kota, ...ITEMS.map(x => x.kota)], 'Semua Kota', curKota);
+      populateKecamatanFilter(curKota, curKec);
+      setSelectOptions(cuisineEl, [...LIST_OPTIONS.cuisine, ...ITEMS.map(x => x.cuisine)], 'Semua Cuisine', curCuisine);
+      setSelectOptions(jenisEl, [...LIST_OPTIONS.jenis, ...ITEMS.map(x => x.jenis)], 'Semua Jenis', curJenis);
+
+      setSelectOptions(document.getElementById('fCuisineInput'), [...LIST_OPTIONS.cuisine, ...ITEMS.map(x => x.cuisine)], '-');
+      setSelectOptions(document.getElementById('fJenisInput'), [...LIST_OPTIONS.jenis, ...ITEMS.map(x => x.jenis)], '-');
+      setSelectOptions(document.getElementById('fKotaInput'), [...LIST_OPTIONS.kota, ...ITEMS.map(x => x.kota)], '-');
+    }
+
+    function render() {
+      const q = document.getElementById('qSearch').value.trim().toLowerCase();
+      const kota = document.getElementById('fKota').value;
+      const kec = document.getElementById('fKecamatan').value;
+      const cuisine = document.getElementById('fCuisine').value;
+      const jenis = document.getElementById('fJenis').value;
+      const rating = document.getElementById('fRating').value;
+      const kids = document.getElementById('fKids').value;
+
+      const filtered = ITEMS.filter(item => {
+        if (onlyTersimpan && !item.tersimpan) return false;
+        if (onlySudahDicoba && !item.sudahDicoba) return false;
+        if (onlyBelumDicoba && item.sudahDicoba) return false;
+        if (kota && item.kota.toLowerCase() !== kota.toLowerCase()) return false;
+        if (kec && item.kecamatan.toLowerCase() !== kec.toLowerCase()) return false;
+        if (cuisine && item.cuisine.toLowerCase() !== cuisine.toLowerCase()) return false;
+        if (jenis && item.jenis.toLowerCase() !== jenis.toLowerCase()) return false;
+        if (rating && String(item.ratingCount) !== rating) return false;
+        if (kids && item.kidsFriendly.toLowerCase() !== kids.toLowerCase()) return false;
+        if (q) {
+          const hay = `${item.name} ${item.kota} ${item.kecamatan} ${item.cuisine} ${item.jenis} ${item.menu} ${item.notes}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('countText').textContent = `${filtered.length} dari ${ITEMS.length} resto`;
+      const grid = document.getElementById('grid');
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">Belum ada data untuk ditampilkan. Klik <strong>Sync Ulang</strong> atau <strong>+ Tambah Resto</strong>.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item, i) => {
+        const showQuoteNote = Boolean(item.notes) && (item.sudahDicoba || item.ratingCount >= 4 || i % 4 === 1);
+
+        return `
+          <article class="card ${cardCityClass(item.kota)} ${item.sudahDicoba ? 'is-tried' : ''} ${item.tersimpan ? 'is-saved' : ''}">
+            <div class="card-top">
+              <div>
+                <div class="title">
+                  #${i + 1}
+                  <a class="title-link" href="${esc(buildMapsUrl(item))}" target="_blank" rel="noopener noreferrer" title="Buka di Google Maps">${esc(item.name || '-')}</a>
+                </div>
+                ${renderLocationButtons(item.kota, item.kecamatan)}
+              </div>
+              <button type="button" onclick="openEdit(${item.row})">Edit</button>
+            </div>
+            <div class="badges">
+              ${item.cuisine ? `<span class="badge">🍜 ${esc(item.cuisine)}</span>` : ''}
+              ${item.jenis ? `<span class="badge stone">🕒 ${esc(item.jenis)}</span>` : ''}
+              ${item.restaurant ? `<span class="badge cream">Restaurant</span>` : ''}
+              ${item.cafe ? `<span class="badge sky">Cafe</span>` : ''}
+              ${item.outdoor ? `<span class="badge sage">Outdoor</span>` : ''}
+            </div>
+            <div class="info-list">
+              <div class="info-item"><strong>Rating:</strong> <span>${item.ratingCount ? `<span class="hearts">${esc(countToHearts(item.ratingCount))}</span>` : esc(item.rating || '-')}</span></div>
+              <div class="info-item"><strong>Menu:</strong> <span>${esc(item.menu || '-')}</span></div>
+              <div class="info-item"><strong>Kids Friendly:</strong> <span>${esc(item.kidsFriendly || '-')}</span></div>
+              ${!showQuoteNote ? `<div class="info-item"><strong>Notes:</strong> <span>${esc(item.notes || '-')}</span></div>` : ''}
+            </div>
+            ${showQuoteNote ? `<div class="quote-note">${esc(item.notes)}</div>` : ''}
+            <div class="card-foot">
+              <div class="card-checks">
+                <label><input type="checkbox" ${item.tersimpan ? 'checked' : ''} onchange="toggleFlag(${item.row}, 'tersimpan', this.checked)"> Tersimpan</label>
+                <label><input type="checkbox" ${item.sudahDicoba ? 'checked' : ''} onchange="toggleFlag(${item.row}, 'sudahDicoba', this.checked)"> Sudah Dicoba</label>
+              </div>
+              <span class="meta">Baris #${item.row}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function sendPayload(payload) {
+      if (!SHEET_EXEC_URL) return;
+      await fetch(SHEET_EXEC_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    window.toggleFlag = async (row, field, checked) => {
+      const item = ITEMS.find(x => x.row === row);
+      if (!item) return;
+      item[field] = checked;
+      render();
+      if (!SHEET_EXEC_URL) return;
+      await sendPayload({
+        action: 'update',
+        tab: SHEET_TAB,
+        row: item.row,
+        restaurant_name: item.name,
+        rating: item.ratingCount ? countToHearts(item.ratingCount) : item.rating,
+        restaurant: item.restaurant,
+        cafe: item.cafe,
+        outdoor: item.outdoor,
+        cuisine_type: item.cuisine,
+        kota: item.kota,
+        kecamatan: item.kecamatan,
+        rekomendasi_menu: item.menu,
+        jenis: item.jenis,
+        kids_friendly: item.kidsFriendly,
+        extra_notes: item.notes,
+        tersimpan: item.tersimpan,
+        sudah_dicoba: item.sudahDicoba
+      });
+    };
+
+    async function syncFromSheet(force = false) {
+      const status = document.getElementById('statusText');
+      if (!SHEET_EXEC_URL) {
+        status.textContent = 'SHEET_EXEC_URL belum diisi — mode lokal kosongan aktif.';
+        rebuildFilters();
+        render();
+        return;
+      }
+      status.textContent = 'Menyinkronkan dari Google Sheet...';
+      try {
+        const url = `${SHEET_EXEC_URL}?tab=${encodeURIComponent(SHEET_TAB)}&nocache=1&_t=${Date.now()}${force ? '&force=1' : ''}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const rows = Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
+        ITEMS = rows.map(normalizeItem).filter(x => x.name);
+        if (data && data.lists) mergeSheetLists(data.lists);
+        rebuildFilters();
+        render();
+        status.textContent = `Sheet synced: ${ITEMS.length} resto (${new Date().toLocaleTimeString('id-ID')})`;
+      } catch (err) {
+        status.textContent = `Gagal sync: ${err.message}`;
+      }
+    }
+
+    function openModal(item = null) {
+      rebuildFilters();
+      document.getElementById('modalTitle').textContent = item ? `Edit Resto — ${item.name}` : 'Tambah Resto';
+      document.getElementById('editRow').value = item ? item.row : '';
+      document.getElementById('fName').value = item ? item.name : '';
+      document.getElementById('fRatingInput').value = item && item.ratingCount ? countToHearts(item.ratingCount) : '';
+
+      setSelectOptions(document.getElementById('fCuisineInput'), [...LIST_OPTIONS.cuisine, ...ITEMS.map(x => x.cuisine)], '-', item ? item.cuisine : '');
+      setSelectOptions(document.getElementById('fJenisInput'), [...LIST_OPTIONS.jenis, ...ITEMS.map(x => x.jenis)], '-', item ? item.jenis : '');
+      setSelectOptions(document.getElementById('fKotaInput'), [...LIST_OPTIONS.kota, ...ITEMS.map(x => x.kota)], '-', item ? item.kota : '');
+      populateFormKecamatan(item ? item.kota : '', item ? item.kecamatan : '');
+
+      document.getElementById('fKidsInput').value = item ? item.kidsFriendly : '';
+      document.getElementById('fMenu').value = item ? item.menu : '';
+      document.getElementById('fRestaurant').checked = item ? item.restaurant : false;
+      document.getElementById('fCafe').checked = item ? item.cafe : false;
+      document.getElementById('fOutdoor').checked = item ? item.outdoor : false;
+      document.getElementById('fTersimpan').checked = item ? item.tersimpan : false;
+      document.getElementById('fSudahDicoba').checked = item ? item.sudahDicoba : false;
+      document.getElementById('fNotes').value = item ? item.notes : '';
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    window.openEdit = row => {
+      const found = ITEMS.find(x => x.row === row);
+      if (found) openModal(found);
+    };
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('fName').addEventListener('input', e => {
+      const el = e.target;
+      const pos = el.selectionStart;
+      const formatted = toTitleCaseLive(el.value);
+      if (formatted !== el.value) {
+        el.value = formatted;
+        el.setSelectionRange(pos, pos);
+      }
+    });
+
+    document.getElementById('btnAdd').addEventListener('click', () => openModal(null));
+    document.getElementById('btnCancel').addEventListener('click', closeModal);
+    document.getElementById('btnSync').addEventListener('click', () => syncFromSheet(true));
+
+    document.getElementById('chipTersimpan').addEventListener('click', e => {
+      onlyTersimpan = !onlyTersimpan;
+      e.currentTarget.classList.toggle('active', onlyTersimpan);
+      e.currentTarget.classList.toggle('stone', onlyTersimpan);
+      render();
+    });
+
+    document.getElementById('chipDicoba').addEventListener('click', e => {
+      onlySudahDicoba = !onlySudahDicoba;
+      if (onlySudahDicoba) onlyBelumDicoba = false;
+      e.currentTarget.classList.toggle('active', onlySudahDicoba);
+      e.currentTarget.classList.toggle('sky', onlySudahDicoba);
+      document.getElementById('chipBelumDicoba').classList.remove('active', 'sage');
+      render();
+    });
+
+    document.getElementById('chipBelumDicoba').addEventListener('click', e => {
+      onlyBelumDicoba = !onlyBelumDicoba;
+      if (onlyBelumDicoba) onlySudahDicoba = false;
+      e.currentTarget.classList.toggle('active', onlyBelumDicoba);
+      e.currentTarget.classList.toggle('sage', onlyBelumDicoba);
+      document.getElementById('chipDicoba').classList.remove('active', 'sky');
+      render();
+    });
+
+    document.getElementById('chipReset').addEventListener('click', () => {
+      onlyTersimpan = false; onlySudahDicoba = false; onlyBelumDicoba = false;
+      ['chipTersimpan', 'chipDicoba', 'chipBelumDicoba'].forEach(id => {
+        document.getElementById(id).classList.remove('active', 'sky', 'stone', 'sage');
+      });
+      document.getElementById('qSearch').value = '';
+      document.getElementById('fKota').value = '';
+      populateKecamatanFilter('', '');
+      ['fCuisine', 'fJenis', 'fRating', 'fKids'].forEach(id => { document.getElementById(id).value = ''; });
+      render();
+    });
+
+    document.getElementById('fKota').addEventListener('change', e => {
+      populateKecamatanFilter(e.target.value, '');
+      render();
+    });
+
+    document.getElementById('fKotaInput').addEventListener('change', e => {
+      populateFormKecamatan(e.target.value, '');
+    });
+
+    ['qSearch', 'fKecamatan', 'fCuisine', 'fJenis', 'fRating', 'fKids'].forEach(id => {
+      document.getElementById(id).addEventListener('input', render);
+      document.getElementById(id).addEventListener('change', render);
+    });
+
+    document.getElementById('restoForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const editRowVal = document.getElementById('editRow').value;
+      const payload = {
+        action: editRowVal ? 'update' : 'create',
+        tab: SHEET_TAB,
+        row: editRowVal ? Number(editRowVal) : undefined,
+        restaurant_name: toTitleCaseLive(document.getElementById('fName').value.trim()),
+        rating: document.getElementById('fRatingInput').value,
+        restaurant: document.getElementById('fRestaurant').checked,
+        cafe: document.getElementById('fCafe').checked,
+        outdoor: document.getElementById('fOutdoor').checked,
+        cuisine_type: document.getElementById('fCuisineInput').value,
+        kota: document.getElementById('fKotaInput').value,
+        kecamatan: document.getElementById('fKecamatanInput').value,
+        rekomendasi_menu: document.getElementById('fMenu').value.trim(),
+        jenis: document.getElementById('fJenisInput').value,
+        kids_friendly: document.getElementById('fKidsInput').value,
+        extra_notes: document.getElementById('fNotes').value.trim(),
+        tersimpan: document.getElementById('fTersimpan').checked,
+        sudah_dicoba: document.getElementById('fSudahDicoba').checked
+      };
+
+      if (SHEET_EXEC_URL) {
+        await sendPayload(payload);
+        closeModal();
+        await syncFromSheet(true);
+        return;
+      }
+
+      if (editRowVal) {
+        const idx = ITEMS.findIndex(x => x.row === Number(editRowVal));
+        if (idx >= 0) ITEMS[idx] = normalizeItem({ ...payload, row: Number(editRowVal) }, idx);
+      } else {
+        const nextRow = ITEMS.length ? Math.max(...ITEMS.map(x => x.row)) + 1 : 6;
+        ITEMS.push(normalizeItem({ ...payload, row: nextRow }, ITEMS.length));
+      }
+      rebuildFilters();
+      render();
+      closeModal();
+    });
+
+    rebuildFilters();
+    syncFromSheet(false);
+  </script>
+</body>
+</html>
